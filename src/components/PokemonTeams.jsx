@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import{ useEffect,useState } from "react";
 import { IndividualCount } from "../components/IndividualCount";
 import { TeamCard } from "../components/TeamCard";
 import { SelectedTeam } from "../components/SelectedTeam";
@@ -6,8 +6,15 @@ import { pokemonData } from "../data/PokeList";
 import styles from "../styles/PokemonTeams.module.css";
 
 function PokemonTeams() {
-  const [myTeam, setMyTeam] = useState([]);
-  console.log(myTeam);
+    const [myTeam, setMyTeam] = useState(() => {
+    const saved = localStorage.getItem("pokemonTeam");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+useEffect(() => {
+  localStorage.setItem("pokemonTeam", JSON.stringify(myTeam));
+}, [myTeam]);
+
   const handleAdd = (pokemon) => {
     setMyTeam((prev) => {
       const existing = prev.find((item) => item.pokemon.id === pokemon.id);
