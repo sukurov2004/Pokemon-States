@@ -1,0 +1,111 @@
+.container {
+  margin-top: 50px;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 32px;
+  font-weight: bold;
+  color: #1f2937;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 18px 25px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  transition: all 0.2s ease;
+}
+
+.row:hover {
+  transform: scale(1.01);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.image {
+  width: 42px;
+  height: 42px;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* RIGHT SIDE */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* COUNT */
+.count {
+  font-size: 18px;
+  font-weight: 600;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* BUTTON BASE */
+.minus,
+.plus {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+/* MINUS */
+.minus {
+  background: #fbbf24;
+  color: #111;
+}
+
+.minus:hover {
+  background: #f59e0b;
+  transform: scale(1.05);
+}
+
+/* PLUS */
+.plus {
+  background: #22c55e;
+  color: white;
+}
+
+.plus:hover {
+  background: #16a34a;
+  transform: scale(1.05);
+}
+
+/* REMOVE */
+.remove {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-left: 10px;
+  transition: all 0.2s ease;
+}
+
+.remove:hover {
+  background: #dc2626;
+  transform: scale(1.05);
+}

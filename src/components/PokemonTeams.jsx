@@ -1,0 +1,68 @@
+import React, { useState } from "react";
+import { IndividualCount } from "../components/IndividualCount";
+import { TeamCard } from "../components/TeamCard";
+import { SelectedTeam } from "../components/SelectedTeam";
+import { pokemonData } from "../data/PokeList";
+import styles from "../styles/PokemonTeams.module.css";
+
+function PokemonTeams() {
+  const [myTeam, setMyTeam] = useState([]);
+  console.log(myTeam);
+  const handleAdd = (pokemon) => {
+    setMyTeam((prev) => {
+      const existing = prev.find((item) => item.pokemon.id === pokemon.id);
+      if (existing) {
+        return prev.map((item) =>
+          item.pokemon.id === pokemon.id
+            ? { ...item, count: item.count + 1 }
+            : item,
+        );
+      }
+      return [...prev, { pokemon, count: 1 }];
+    });
+  };
+
+  const handleIncrease = (id) => {
+    setMyTeam((prev) =>
+      prev.map((item) =>
+        item.pokemon.id === id ? { ...item, count: item.count + 1 } : item,
+      ),
+    );
+  };
+
+  const handleDecrease = (id) => {
+    setMyTeam((prev) =>
+      prev
+        .map((item) =>
+          item.pokemon.id === id ? { ...item, count: item.count - 1 } : item,
+        )
+        .filter((item) => item.count > 0),
+    );
+  };
+
+  const handleRemove = (id) => {
+    setMyTeam((prev) => prev.filter((item) => item.pokemon.id !== id));
+  };
+
+  return (
+    <div className={styles.container}>
+      <h1 className={styles.title}>Pokémon Team Manager</h1>
+
+      <div className={styles.cardWrapper}>
+        {pokemonData.map((poke) => (
+          <TeamCard key={poke.id} pokemon={poke} onAdd={handleAdd} />
+        ))}
+      </div>
+
+      <SelectedTeam
+        team={myTeam}
+        onIncrease={handleIncrease}
+        onDecrease={handleDecrease}
+        onRemove={handleRemove}
+      />
+      <IndividualCount team={myTeam} />
+    </div>
+  );
+}
+
+export default PokemonTeams;
